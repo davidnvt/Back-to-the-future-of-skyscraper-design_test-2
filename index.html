@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Back to the future of skyscraper design | IELTS VĂN THẮNG</title>
+    <!-- Fonts inspired by the reference page (Playfair Display for headings, Lato/Source Sans Pro for readability) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: #f5f7fb;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.85rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        /* Reading section (left) */
+        .reading-section {
+            width: 50%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 2rem 2rem;
+            border-right: 1px solid #e2e8f0;
+            box-shadow: 4px 0 12px rgba(0, 0, 0, 0.02);
+        }
+        /* Quiz section (right) */
+        .quiz-section {
+            width: 50%;
+            background: #f9fbfe;
+            overflow-y: auto;
+            padding: 2rem 1.8rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        /* Typography inspired by the reference */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.3px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #eef2f7;
+            padding: 5px 16px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .brand-link:hover {
+            background: #e0e8f0;
+            transform: translateY(-1px);
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 1rem;
+            gap: 12px;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #2c5a6e;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        p {
+            font-family: 'Source Sans Pro', serif;
+            font-size: 0.85rem;
+            line-height: 1.65;
+            margin-bottom: 1rem;
+            text-align: justify;
+            color: #2c3e44;
+        }
+        .section-letter {
+            font-weight: 800;
+            color: #2c5a6e;
+            background: #eef2fa;
+            padding: 0 6px;
+            border-radius: 8px;
+            margin-right: 6px;
+            font-family: 'Playfair Display', serif;
+        }
+        /* Quiz cards */
+        .quiz-card {
+            background: #ffffff;
+            border-radius: 28px;
+            margin-bottom: 28px;
+            padding: 1.3rem 1.5rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eef2f8;
+            transition: all 0.2s;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.9rem;
+            color: #1f3e48;
+            border-left: 4px solid #2c9c6e;
+            padding-left: 12px;
+        }
+        .matching-question {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .matching-question .q-text {
+            flex: 1;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: #faf9fe;
+            padding: 8px 14px;
+            border-radius: 20px;
+            line-height: 1.45;
+            color: #1f3e48;
+        }
+        .matching-question select {
+            width: 110px;
+            padding: 8px 10px;
+            border-radius: 40px;
+            border: 1.5px solid #dce3ec;
+            background: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .summary-text {
+            font-size: 0.8rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            background: #fefef7;
+            padding: 12px 16px;
+            border-radius: 24px;
+            color: #1a2c3e;
+        }
+        .summary-input {
+            display: inline-block;
+            width: 125px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            border-radius: 60px;
+            border: 1.5px solid #dce3ec;
+            text-align: center;
+            background: white;
+            font-weight: 500;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .btn-submit {
+            background: #2c9c6e;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 18px;
+            box-shadow: 0 4px 10px rgba(44, 156, 110, 0.25);
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .btn-submit:hover {
+            background: #1e7a55;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(115deg, #1f3e48, #17323b);
+            border-radius: 50px;
+            padding: 12px 22px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .reset-quiz {
+            background: rgba(255, 255, 245, 0.2);
+            border: none;
+            color: white;
+            border-radius: 60px;
+            padding: 6px 16px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255, 255, 245, 0.35);
+        }
+        .explanation-box {
+            background: #eff3f9;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 0.7rem;
+            margin-top: 8px;
+            border-left: 4px solid #2c9c6e;
+            display: none;
+            line-height: 1.5;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 6px 12px;
+            margin-top: 8px;
+            font-size: 0.68rem;
+            color: #5e3a1c;
+        }
+        hr {
+            margin: 18px 0;
+            border-color: #e2e9f0;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+        }
+        .badge-light {
+            background: #eef2fa;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+        }
+        footer {
+            font-size: 0.65rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #6c86a3;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (plain, no highlights, no vocab table) -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-drafting-compass"></i> Back to the future <br>of skyscraper design</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> IELTS VĂN THẮNG</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 9 sections (A–I)</span>
+                <span class="badge-passage"><i class="fas fa-leaf"></i> Sustainable architecture · Alan Short</span>
+            </div>
+            <!-- Full passage with clear paragraphs A-I -->
+            <p><strong class="section-letter">A.</strong> The Recovery of Natural Environments in Architecture by Professor Alan Short is the culmination of 30 years of research and award-winning green building design by Short and colleagues in Architecture, Engineering, Applied Maths and Earth Sciences at the University of Cambridge. ‘The crisis in building design is already here,’ said Short. ‘Policy makers think you can solve energy and building problems with gadgets. You can’t. As global temperatures continue to rise, we are going to continue to squander more and more energy on keeping our buildings mechanically cool until we have run out of capacity.’</p>
+
+            <p><strong class="section-letter">B.</strong> Short is calling for a sweeping reinvention of how skyscrapers and major public buildings are designed – to end the reliance on sealed buildings which exist solely via the ‘life support’ system of vast air conditioning units. Instead, he shows it is entirely possible to accommodate natural ventilation and cooling in large buildings by looking into the past, before the widespread introduction of air conditioning systems, which were ‘relentlessly and aggressively marketed’ by their inventors.</p>
+
+            <p><strong class="section-letter">C.</strong> Short points out that to make most contemporary buildings habitable, they have to be sealed and air conditioned. The energy use and carbon emissions this generates is spectacular and largely unnecessary. Buildings in the West account for 40-50% of electricity usage, generating substantial carbon emissions, and the rest of the world is catching up at a frightening rate. Short regards glass, steel and air-conditioned skyscrapers as symbols of status, rather than practical ways of meeting our requirements.</p>
+
+            <p><strong class="section-letter">D.</strong> Short’s book highlights a developing and sophisticated art and science of ventilating buildings through the 19th and earlier-20th centuries, including the design of ingeniously ventilated hospitals. Of particular interest were those built to the designs of John Shaw Billings, including the first Johns Hopkins Hospital in the US city of Baltimore (1873-1889). ‘We spent three years digitally modelling Billings’ final designs,’ says Short. ‘We put pathogens* in the airstreams, modelled for someone with tuberculosis (TB) coughing in the wards and we found the ventilation systems in the room would have kept other patients safe from harm.</p>
+
+            <p><strong class="section-letter">E.</strong> ‘We discovered that 19th-century hospital wards could generate up to 24 air changes an hour – that’s similar to the performance of a modern-day, computer-controlled operating theatre. We believe you could build wards based on these principles now. Single rooms are not appropriate for all patients. Communal wards appropriate for certain patients – older people with dementia, for example – would work just as well in today’s hospitals, at a fraction of the energy cost.’ Professor Short contends the mindset and skill-sets behind these designs have been completely lost, lamenting the disappearance of expertly designed theatres, opera houses, and other buildings where up to half the volume of the building was given over to ensuring everyone got fresh air.</p>
+
+            <p><strong class="section-letter">F.</strong> Much of the ingenuity present in 19th-century hospital and building design was driven by a panicked public clamouring for buildings that could protect against what was thought to be the lethal threat of miasmas – toxic air that spread disease. Miasmas were feared as the principal agents of disease and epidemics for centuries, and were used to explain the spread of infection from the Middle Ages right through to the cholera outbreaks in London and Paris during the 1850s. Foul air, rather than germs, was believed to be the main driver of ‘hospital fever’, leading to disease and frequent death. The prosperous steered clear of hospitals. While miasma theory has been long since disproved, Short has for the last 30 years advocated a return to some of the building design principles produced in its wake.</p>
+
+            <p><strong class="section-letter">G.</strong> Today, huge amounts of a building’s space and construction cost are given over to air conditioning. ‘But I have designed and built a series of buildings over the past three decades which have tried to reinvent some of these ideas and then measure what happens. ‘To go forward into our new low-energy, low-carbon future, we would be well advised to look back at design before our high-energy, high-carbon present appeared. What is surprising is what a rich legacy we have abandoned.’</p>
+
+            <p><strong class="section-letter">H.</strong> Successful examples of Short’s approach include the Queen’s Building at De Montfort University in Leicester. Containing as many as 2,000 staff and students, the entire building is naturally ventilated, passively cooled and naturally lit, including the two largest auditoria, each seating more than 150 people. The award-winning building uses a fraction of the electricity of comparable buildings in the UK. Short contends that glass skyscrapers in London and around the world will become a liability over the next 20 or 30 years if climate modelling predictions and energy price rises come to pass as expected.</p>
+
+            <p><strong class="section-letter">I.</strong> He is convinced that sufficiently cooled skyscrapers using the natural environment can be produced in almost any climate. He and his team have worked on hybrid buildings in the harsh climates of Beijing and Chicago – built with natural ventilation assisted by back-up air conditioning – which, surprisingly perhaps, can be switched off more than half the time on milder days and during the spring and autumn. Short looks at how we might reimagine the cities, offices and homes of the future. Maybe it’s time we changed our outlook.</p>
+            <footer><i class="fas fa-microphone-alt"></i> Source: adapted from academic research on low-energy architecture</footer>
+        </div>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION (interactive) -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- CORRECT ANSWERS ----------
+    // Questions 14-18 (section matching)
+    const correctMap = {
+        q14: "F",   // why some people avoided hospitals in the 19th century
+        q15: "C",   // popularity of tall buildings linked to prestige
+        q16: "E",   // comparison between air circulation in 19th-century building and modern standards
+        q17: "D",   // how Short tested circulation of air in a 19th-century building
+        q18: "B"    // advertising led to large increase in use of air conditioning
+    };
+    // Questions 19-26 (summary, one word only)
+    const correctSummary = {
+        q19: "design",
+        q20: "pathogens",
+        q21: "tuberculosis",
+        q22: "wards",
+        q23: "communal",
+        q24: "public",
+        q25: "miasmas",
+        q26: "cholera"
+    };
+
+    let user = {
+        q14: "", q15: "", q16: "", q17: "", q18: "",
+        q19: "", q20: "", q21: "", q22: "", q23: "", q24: "", q25: "", q26: ""
+    };
+    let submitted = false;
+
+    // Helper: dynamic explanation texts
+    function getExplanation(qNum, correctAns) {
+        const explanations = {
+            14: "Section F: 'The prosperous steered clear of hospitals.' Also describes fear of miasmas, leading wealthy people to avoid hospitals.",
+            15: "Section C: 'Short regards glass, steel and air-conditioned skyscrapers as symbols of status' → prestige.",
+            16: "Section E: '19th-century hospital wards could generate up to 24 air changes an hour – similar to a modern operating theatre.'",
+            17: "Section D: 'We spent three years digitally modelling Billings’ final designs... put pathogens in the airstreams, modelled for someone with tuberculosis coughing.'",
+            18: "Section B: Air conditioning systems were 'relentlessly and aggressively marketed' by inventors → advertising led to increased use.",
+            19: "Paragraph D: 'the design of ingeniously ventilated hospitals' → architectural design.",
+            20: "Paragraph D: 'We put pathogens in the airstreams' → pathogens.",
+            21: "Paragraph D: 'modelled for someone with tuberculosis (TB) coughing' → tuberculosis.",
+            22: "Paragraph E: '19th-century hospital wards' → wards.",
+            23: "Paragraph E: 'Communal wards appropriate for certain patients... at a fraction of the energy cost' → communal.",
+            24: "Paragraph F: 'panicked public clamouring for buildings that could protect against...' → public.",
+            25: "Paragraph F: 'lethal threat of miasmas – toxic air' → miasmas.",
+            26: "Paragraph F: 'cholera outbreaks in London and Paris during the 1850s' → cholera."
+        };
+        return explanations[qNum] || "Refer to the relevant section of the passage.";
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        const sectionsList = ['A','B','C','D','E','F','G','H','I'];
+        
+        // ---------- Build questions 14-18 (matching) ----------
+        let matchingHtml = `<div class="quiz-card">
+            <div class="section-title">📌 Questions 14–18</div>
+            <div style="background:#eef2fc; padding:12px; border-radius:24px; margin-bottom:18px; font-size:0.75rem;">
+                Reading Passage has nine sections, <strong>A–I</strong>. Which section contains the following information?<br>
+                Write the correct letter, <strong>A–I</strong>, in boxes 14-18.
+            </div>`;
+        const qTexts = {
+            14: "why some people avoided hospitals in the 19th century",
+            15: "a suggestion that the popularity of tall buildings is linked to prestige",
+            16: "a comparison between the circulation of air in a 19th-century building and modern standards",
+            17: "how Short tested the circulation of air in a 19th-century building",
+            18: "an implication that advertising led to the large increase in the use of air conditioning"
+        };
+        for (let i = 14; i <= 18; i++) {
+            const qKey = `q${i}`;
+            const selectedVal = user[qKey] || "";
+            matchingHtml += `
+                <div class="matching-question">
+                    <div class="q-text"><strong>${i}.</strong> ${qTexts[i]}</div>
+                    <select data-q="${qKey}" ${submitted ? 'disabled' : ''}>
+                        <option value="">— Select letter —</option>
+                        ${sectionsList.map(s => `<option value="${s}" ${selectedVal === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            `;
+        }
+        matchingHtml += `</div>`;
+        
+        // ---------- Summary questions 19-26 ----------
+        let summaryHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 19–26</div>
+            <div style="background:#eef2fc; padding:12px; border-radius:24px; margin-bottom:18px; font-size:0.75rem;">
+                Complete the summary below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+                Write your answers in boxes 19-26.
+            </div>
+            <div style="font-weight:700; margin-bottom:12px; font-size:0.85rem;">Ventilation in 19th-century hospital wards</div>
+            <div class="summary-text">
+                Professor Alan Short examined the work of John Shaw Billings, who influenced the architectural 
+                <span class="summary-input"><input type="text" id="inp-19" placeholder="19" ${submitted ? 'disabled' : ''} value="${user.q19}"></span> 
+                of hospitals to ensure they had good ventilation. He calculated that 
+                <span class="summary-input"><input type="text" id="inp-20" placeholder="20" ${submitted ? 'disabled' : ''} value="${user.q20}"></span> 
+                in the air coming from patients suffering from 
+                <span class="summary-input"><input type="text" id="inp-21" placeholder="21" ${submitted ? 'disabled' : ''} value="${user.q21}"></span> 
+                would not have harmed other patients. He also found that the air in 
+                <span class="summary-input"><input type="text" id="inp-22" placeholder="22" ${submitted ? 'disabled' : ''} value="${user.q22}"></span> 
+                in hospitals could change as often as in a modern operating theatre. He suggests that energy use could be reduced by locating more patients in 
+                <span class="summary-input"><input type="text" id="inp-23" placeholder="23" ${submitted ? 'disabled' : ''} value="${user.q23}"></span> 
+                areas.<br><br>
+                A major reason for improving ventilation in 19th-century hospitals was the demand from the 
+                <span class="summary-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span> 
+                for protection against bad air, known as 
+                <span class="summary-input"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span>. 
+                These were blamed for the spread of disease for hundreds of years, including epidemics of 
+                <span class="summary-input"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span> 
+                in London and Paris in the middle of the 19th century.
+            </div>
+            <div id="exp-summary" class="explanation-box"></div>
+        </div>`;
+        
+        const finalHtml = matchingHtml + summaryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        container.innerHTML = finalHtml;
+        
+        if (!submitted) {
+            // attach dropdown listeners
+            for (let i = 14; i <= 18; i++) {
+                const sel = document.querySelector(`select[data-q="q${i}"]`);
+                if (sel) {
+                    sel.addEventListener('change', (e) => {
+                        user[`q${i}`] = e.target.value;
+                    });
+                }
+            }
+            // attach input listeners for summary
+            for (let i = 19; i <= 26; i++) {
+                const inp = document.getElementById(`inp-${i}`);
+                if (inp) {
+                    inp.addEventListener('input', (e) => {
+                        user[`q${i}`] = e.target.value.trim().toLowerCase();
+                    });
+                }
+            }
+            const submitBtn = document.getElementById('submitBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            // if already submitted, just re-evaluate to show explanations (preserve disabled fields)
+            evaluateQuiz(true);
+        }
+    }
+    
+    function evaluateQuiz(skipDisable = false) {
+        if (!skipDisable) submitted = true;
+        let totalScore = 0;
+        
+        // Evaluate Q14-18
+        for (let i = 14; i <= 18; i++) {
+            const userAns = user[`q${i}`];
+            const correct = correctMap[`q${i}`];
+            const isCorrect = (userAns === correct);
+            if (isCorrect) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userAns || '(not selected)'} | Correct: ${correct}<br><br><strong>📖 Explanation:</strong> ${getExplanation(i, correct)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        
+        // Evaluate summary (19-26)
+        let summaryCorrect = 0;
+        let summaryDetails = "";
+        for (let i = 19; i <= 26; i++) {
+            const userAns = user[`q${i}`] || "";
+            const correct = correctSummary[`q${i}`];
+            const isCorrect = (userAns === correct);
+            if (isCorrect) summaryCorrect++;
+            summaryDetails += `<p><strong>${i}.</strong> Your: "${userAns || 'blank'}" → ${isCorrect ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}</p>`;
+            // contextual hints for difficult ones
+            if (i === 19 && !isCorrect) summaryDetails += `<div class="word-detail">💡 Hint: "design" – section D talks about architectural design of hospitals.</div>`;
+            if (i === 20 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "pathogens" – section D: put pathogens in airstreams.</div>`;
+            if (i === 21 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "tuberculosis" – TB explicitly mentioned.</div>`;
+            if (i === 22 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "wards" – section E: hospital wards.</div>`;
+            if (i === 23 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "communal" – section E: communal wards.</div>`;
+            if (i === 24 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "public" – section F: panicked public.</div>`;
+            if (i === 25 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "miasmas" – section F: lethal threat of miasmas.</div>`;
+            if (i === 26 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "cholera" – section F: cholera outbreaks.</div>`;
+        }
+        totalScore += summaryCorrect;
+        const sumExp = document.getElementById('exp-summary');
+        if (sumExp) {
+            sumExp.innerHTML = `<strong>📋 Summary results (19-26) — ${summaryCorrect} / 8 correct</strong>${summaryDetails}`;
+            sumExp.classList.add('show');
+        }
+        
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        
+        if (!skipDisable) {
+            // disable all interactive elements except reset button
+            document.querySelectorAll('select, input, button').forEach(el => {
+                if (el.id !== 'resetQuizBtn') el.disabled = true;
+            });
+            const sb = document.getElementById('submitBtn');
+            if (sb) sb.disabled = true;
+        }
+    }
+    
+    function resetAll() {
+        user = {
+            q14: "", q15: "", q16: "", q17: "", q18: "",
+            q19: "", q20: "", q21: "", q22: "", q23: "", q24: "", q25: "", q26: ""
+        };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
